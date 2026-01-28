@@ -1,0 +1,46 @@
+/* Custom styles for admin panel */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease;
+}
+
+/* Modal overlay tweaks */
+.fixed.inset-0 {
+  z-index: 9999;
+}
+
+/* Hide scrollbars for modal */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Progress bar transition */
+#progressBar {
+  transition: width 0.3s ease;
+}
+
+/* Service options hover */
+.service-option {
+  transition: all 0.2s ease;
+}
+
+.service-option:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: rgb(59, 130, 246);
+}
+
+.service-option input:checked ~ span {
+  color: rgb(59, 130, 246);
+  font-weight: 600;
+}

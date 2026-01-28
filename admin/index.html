@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý kịch bản pháp luật</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100">
+  <div id="layoutRoot"></div>
+  <script src="data.js"></script>
+  <script src="components.js"></script>
+  <script src="template-analyzer.js"></script>
+  <script src="templates.js"></script>
+  <script src="steps.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Dynamically load layout and steps
+    async function loadLayoutAndSteps() {
+      try {
+        const layoutRes = await fetch('layout.html');
+        const layoutHtml = await layoutRes.text();
+        document.getElementById('layoutRoot').innerHTML = layoutHtml;
+        
+        // Check work mode
+        const workMode = document.getElementById('workMode');
+        if (workMode) {
+          workMode.addEventListener('change', function() {
+            loadContentByMode(this.value);
+          });
+        }
+        
+        // Load initial content
+        loadContentByMode('manual');
+        
+        // Initialize after loading
+        setTimeout(() => {
+          if (window.initializeStepsEditor) initializeStepsEditor();
+          if (window.initializeServiceSelection) initializeServiceSelection();
+          if (window.initializeQuestionNavigation) initializeQuestionNavigation();
+          if (window.initializeScriptGeneration) initializeScriptGeneration();
+        }, 100);
+      } catch (error) {
+        console.error('Error loading HTML:', error);
+      }
+    }
+    
+    async function loadContentByMode(mode) {
+      const mainContent = document.getElementById('mainContent');
+      if (!mainContent) return;
+      
+      if (mode === 'template') {
+        const res = await fetch('template-analyzer.html');
+        mainContent.innerHTML = await res.text();
+      } else if (mode === 'templates') {
+        const res = await fetch('templates.html');
+        mainContent.innerHTML = await res.text();
+        // Initialize templates module
+        setTimeout(() => {
+          if (window.initializeTemplatesModule) initializeTemplatesModule();
+        }, 100);
+      } else if (mode === 'chat') {
+        const res = await fetch('chat-management.html');
+        mainContent.innerHTML = await res.text();
+      } else {
+        const res = await fetch('steps.html');
+        mainContent.innerHTML = await res.text();
+        // Re-init after switching back
+        setTimeout(() => {
+          if (window.initializeStepsEditor) initializeStepsEditor();
+          if (window.initializeServiceSelection) initializeServiceSelection();
+          if (window.initializeQuestionNavigation) initializeQuestionNavigation();
+          if (window.initializeScriptGeneration) initializeScriptGeneration();
+        }, 100);
+      }
+    }
+    
+    // Wait for DOM and scripts to load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadLayoutAndSteps);
+    } else {
+      loadLayoutAndSteps();
+    }
+  </script>
+</body>
+</html>

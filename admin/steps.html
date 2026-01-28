@@ -1,0 +1,225 @@
+<!-- Step-by-step question flow and script generation UI -->
+<div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">✏️ Chỉnh sửa kịch bản thủ công</h2>
+        <p class="text-gray-500 text-sm mt-1">Tạo các bước, câu hỏi và liên kết với biến template</p>
+    </div>
+
+    <!-- Service Selected Display -->
+    <div id="serviceSelectedDisplay" class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded-lg hidden">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-check-circle text-blue-600 text-2xl"></i>
+                <div>
+                    <p class="text-sm text-blue-600 font-semibold">Dịch vụ đã chọn</p>
+                    <p class="text-lg font-bold text-gray-800" id="selectedServiceName">Dân sự</p>
+                </div>
+            </div>
+            <button onclick="changeService()" class="text-blue-600 hover:text-blue-800 text-sm">
+                <i class="fas fa-edit"></i> Đổi dịch vụ
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Left Panel: Steps Management -->
+        <div class="xl:col-span-5 space-y-6">
+            <!-- Steps List -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-xl flex items-center gap-2">
+                        <i class="fas fa-list-ol text-blue-500"></i> Danh sách Bước
+                    </h3>
+                    <button onclick="addNewStep()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition flex items-center gap-2">
+                        <i class="fas fa-plus"></i> Thêm Bước
+                    </button>
+                </div>
+                
+                <!-- Steps Container -->
+                <div id="stepsContainer" class="space-y-3 min-h-[200px]">
+                    <div class="text-center text-gray-400 py-8">
+                        <i class="fas fa-folder-open text-4xl mb-2"></i>
+                        <p>Chưa có bước nào. Nhấn "Thêm Bước" để bắt đầu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template Variables Panel -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="font-bold text-lg flex items-center gap-2 mb-4">
+                    <i class="fas fa-tags text-purple-500"></i> Biến Template
+                </h3>
+                <div id="templateVariables" class="space-y-2">
+                    <div class="text-sm text-gray-500">
+                        Chọn bước để xem và quản lý biến template
+                    </div>
+                </div>
+                <button onclick="addTemplateVariable()" class="mt-4 w-full border-2 border-dashed border-gray-300 rounded-lg py-2 text-gray-600 hover:border-blue-400 hover:text-blue-600 transition">
+                    <i class="fas fa-plus"></i> Thêm biến template
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Panel: Questions & Preview -->
+        <div class="xl:col-span-7 space-y-6">
+            <!-- Questions Editor -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-xl flex items-center gap-2">
+                        <i class="fas fa-comments text-green-500"></i> Câu hỏi trong Bước
+                    </h3>
+                    <button onclick="addNewQuestion()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center gap-2" disabled id="addQuestionBtn">
+                        <i class="fas fa-plus"></i> Thêm Câu hỏi
+                    </button>
+                </div>
+                
+                <div id="currentStepInfo" class="bg-gray-50 rounded-lg p-4 mb-4 hidden">
+                    <p class="text-sm text-gray-600">Đang chỉnh sửa:</p>
+                    <p class="font-bold text-gray-800" id="currentStepTitle">Bước 1: Thu thập thông tin cơ bản</p>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="questionsContainer" class="space-y-3 min-h-[300px]">
+                    <div class="text-center text-gray-400 py-12">
+                        <i class="fas fa-comment-dots text-4xl mb-2"></i>
+                        <p>Chọn một bước để thêm câu hỏi</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Preview -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="font-bold text-lg flex items-center gap-2 mb-4">
+                    <i class="fas fa-eye text-indigo-500"></i> Xem trước hội thoại
+                </h3>
+                <div id="conversationPreview" class="bg-gray-50 rounded-lg p-4 max-h-[400px] overflow-y-auto">
+                    <div class="text-center text-gray-400 py-8">
+                        <i class="fas fa-robot text-3xl mb-2"></i>
+                        <p class="text-sm">Xem trước cuộc hội thoại AI sẽ xuất hiện ở đây</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="font-bold text-lg flex items-center gap-2 mb-4">
+                    <i class="fas fa-cog text-orange-500"></i> Hành động
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <button onclick="generateDocuments()" class="bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-file-word"></i> Tạo văn bản
+                    </button>
+                    <button onclick="generateAIScript()" class="bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-magic"></i> Sinh kịch bản AI
+                    </button>
+                    <button onclick="testConversation()" class="bg-yellow-500 text-white px-4 py-3 rounded-lg hover:bg-yellow-600 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-vial"></i> Thử nghiệm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="mt-6 bg-white rounded-lg shadow p-4">
+        <div class="flex justify-between text-sm text-gray-600 mb-2">
+            <span>Tiến độ hoàn thành</span>
+            <span id="progressText">0%</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-3">
+            <div id="progressBar" class="bg-blue-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Step Modal -->
+<div id="addStepModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="bg-blue-600 text-white px-6 py-4 rounded-t-xl flex justify-between items-center">
+            <h2 class="text-xl font-bold">Thêm Bước Mới</h2>
+            <button onclick="closeStepModal()" class="text-white hover:text-gray-200">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div class="p-6 space-y-4">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Tên Bước *</label>
+                <input type="text" id="stepName" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Ví dụ: Thu thập thông tin cơ bản">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Mô tả</label>
+                <textarea id="stepDescription" rows="3" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Mô tả mục đích của bước này..."></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Template File (tùy chọn)</label>
+                <select id="stepTemplate" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                    <option value="">-- Không sử dụng template --</option>
+                </select>
+                <p class="text-xs text-gray-500 mt-1">Chọn file template Word liên kết với bước này</p>
+            </div>
+            
+            <!-- Detected Variables Display -->
+            <div id="detectedVariablesSection" class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                <label class="block text-sm font-semibold text-purple-900 mb-2">
+                    <i class="fas fa-tags mr-1"></i>Biến được phát hiện từ template:
+                </label>
+                <div id="detectedVariablesList" class="flex flex-wrap gap-2">
+                    <span class="text-xs text-gray-500">Chọn template để xem các biến</span>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-6 py-4 rounded-b-xl flex justify-end gap-3">
+            <button onclick="closeStepModal()" class="px-4 py-2 border rounded-lg hover:bg-gray-100">Hủy</button>
+            <button onclick="saveStep()" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                <i class="fas fa-save mr-2"></i>Lưu Bước
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Question Modal -->
+<div id="addQuestionModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="bg-green-600 text-white px-6 py-4 rounded-t-xl flex justify-between items-center">
+            <h2 class="text-xl font-bold">Thêm Câu hỏi</h2>
+            <button onclick="closeQuestionModal()" class="text-white hover:text-gray-200">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div class="p-6 space-y-4">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Câu hỏi của AI *</label>
+                <textarea id="questionText" rows="2" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 outline-none" placeholder="Ví dụ: Xin cho biết họ và tên đầy đủ của bạn?"></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Biến Template liên kết *</label>
+                <input type="text" id="questionVariable" list="availableVariables" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 outline-none" placeholder="Ví dụ: hovaten hoặc chọn từ danh sách">
+                <datalist id="availableVariables">
+                    <!-- Variables will be populated dynamically -->
+                </datalist>
+                <p class="text-xs text-gray-500 mt-1">Biến này sẽ được thay thế trong template Word. Chọn từ danh sách hoặc nhập tên mới.</p>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Loại dữ liệu</label>
+                <select id="questionType" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 outline-none">
+                    <option value="text">Văn bản</option>
+                    <option value="number">Số</option>
+                    <option value="date">Ngày tháng</option>
+                    <option value="choice">Lựa chọn</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Câu trả lời mẫu (tùy chọn)</label>
+                <input type="text" id="questionExample" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-400 outline-none" placeholder="Ví dụ: Nguyễn Văn A">
+            </div>
+        </div>
+        <div class="bg-gray-50 px-6 py-4 rounded-b-xl flex justify-end gap-3">
+            <button onclick="closeQuestionModal()" class="px-4 py-2 border rounded-lg hover:bg-gray-100">Hủy</button>
+            <button onclick="saveQuestion()" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                <i class="fas fa-save mr-2"></i>Lưu Câu hỏi
+            </button>
+        </div>
+    </div>
+</div>

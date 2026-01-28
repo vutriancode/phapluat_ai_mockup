@@ -1,0 +1,330 @@
+<!-- Chat Management UI -->
+<div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h2 class="text-3xl font-bold text-gray-800">💬 Quản lý Chat & Hỗ trợ</h2>
+            <p class="text-gray-500 text-sm mt-1">Giám sát cuộc hội thoại và can thiệp khi cần thiết</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                <i class="fas fa-circle text-green-500 mr-1"></i> Online
+            </div>
+            <button onclick="startNewChat()" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700">
+                <i class="fas fa-plus mr-2"></i> Bắt đầu chat mới
+            </div>button>
+        </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Chat List Sidebar -->
+        <div class="xl:col-span-4 space-y-4">
+            <!-- Active Chats -->
+            <div class="bg-white p-5 rounded-lg shadow">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold flex items-center gap-2">
+                        <i class="fas fa-list text-blue-500"></i> Cuộc hội thoại
+                    </h3>
+                    <div class="flex gap-2">
+                        <button class="text-gray-400 hover:text-blue-500">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="text-gray-400 hover:text-blue-500">
+                            <i class="fas fa-filter"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Active Chat Item -->
+                    <div class="p-3 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg cursor-pointer hover:bg-blue-100" onclick="loadChat(1)">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">Nguyễn Văn A</p>
+                                <p class="text-xs text-gray-500">Đang chat với AI</p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                <span class="text-xs text-gray-500">2m</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 truncate">Tôi muốn hỏi về thủ tục ly hôn...</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Cần hỗ trợ</span>
+                            <button class="text-blue-500 hover:text-blue-700 text-xs">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Urgent Chat -->
+                    <div class="p-3 bg-red-50 border-l-4 border-red-500 rounded-r-lg cursor-pointer hover:bg-red-100" onclick="loadChat(2)">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">Trần Thị B</p>
+                                <p class="text-xs text-gray-500">AI không thể trả lời</p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                                <span class="text-xs text-gray-500">5m</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 truncate">Vụ án phức tạp cần luật sư tư vấn...</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Khẩn cấp</span>
+                            <button class="text-red-500 hover:text-red-700 text-xs">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Normal Chat -->
+                    <div class="p-3 bg-gray-50 border-l-4 border-gray-300 rounded-r-lg cursor-pointer hover:bg-gray-100" onclick="loadChat(3)">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">Phạm Thị C</p>
+                                <p class="text-xs text-gray-500">Đang chờ</p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                                <span class="text-xs text-gray-500">10m</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 truncate">Hỏi về thủ tục đăng ký kết hôn</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">AI xử lý</span>
+                            <button class="text-blue-500 hover:text-blue-700 text-xs">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Completed Chat -->
+                    <div class="p-3 bg-green-50 border-l-4 border-green-500 rounded-r-lg cursor-pointer opacity-75" onclick="loadChat(4)">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">Lê Văn D</p>
+                                <p class="text-xs text-gray-500">Hoàn thành</p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+                                <span class="text-xs text-gray-500">1h</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 truncate">Đã nhận được tư vấn về tranh chấp hợp đồng</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Hoàn thành</span>
+                            <button class="text-gray-400 hover:text-gray-600 text-xs">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="bg-white p-5 rounded-lg shadow">
+                <h3 class="font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-chart-bar text-green-500"></i> Thống kê
+                </h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-sm text-gray-600">Tổng cuộc chat</span>
+                        <span class="font-bold text-blue-600">247</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-sm text-gray-600">Đang hoạt động</span>
+                        <span class="font-bold text-green-600">12</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-sm text-gray-600">Cần can thiệp</span>
+                        <span class="font-bold text-red-600">3</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-sm text-gray-600">Hoàn thành hôm nay</span>
+                        <span class="font-bold text-purple-600">89</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div class="xl:col-span-8">
+            <div class="bg-white rounded-lg shadow h-[700px] flex flex-col">
+                <!-- Chat Header -->
+                <div class="bg-gray-50 px-6 py-4 border-b flex justify-between items-center rounded-t-lg">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                            NA
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800">Nguyễn Văn A</h3>
+                            <p class="text-sm text-gray-500">Đang chat với AI • Cần hỗ trợ</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="interveneChat()" class="bg-yellow-500 text-white px-3 py-1 rounded text-sm hover:bg-yellow-600">
+                            <i class="fas fa-user-friends mr-1"></i> Can thiệp
+                        </button>
+                        <button onclick="endChat()" class="bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                            <i class="fas fa-times mr-1"></i> Kết thúc
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-4" id="chatMessages">
+                    <!-- User Message -->
+                    <div class="flex justify-end">
+                        <div class="bg-blue-500 text-white px-4 py-2 rounded-lg max-w-md">
+                            <p class="text-sm">Xin chào, tôi muốn hỏi về thủ tục ly hôn</p>
+                            <p class="text-xs opacity-75 mt-1">10:30</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Response -->
+                    <div class="flex justify-start">
+                        <div class="flex gap-3 max-w-lg">
+                            <div class="w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                                AI
+                            </div>
+                            <div class="bg-gray-100 px-4 py-2 rounded-lg">
+                                <p class="text-sm">Chào bạn! Tôi có thể giúp bạn tìm hiểu về thủ tục ly hôn. Bạn có thể cho tôi biết thêm thông tin về trường hợp của mình không?</p>
+                                <p class="text-xs text-gray-500 mt-1">10:31</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Message -->
+                    <div class="flex justify-end">
+                        <div class="bg-blue-500 text-white px-4 py-2 rounded-lg max-w-md">
+                            <p class="text-sm">Vợ chồng tôi đã sống ly thân được 2 năm, có con nhỏ 3 tuổi</p>
+                            <p class="text-xs opacity-75 mt-1">10:32</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Response with Options -->
+                    <div class="flex justify-start">
+                        <div class="flex gap-3 max-w-lg">
+                            <div class="w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                                AI
+                            </div>
+                            <div class="bg-gray-100 px-4 py-2 rounded-lg">
+                                <p class="text-sm mb-3">Dựa trên thông tin bạn cung cấp, trường hợp của bạn có thể đủ điều kiện ly hôn. Tuy nhiên để tư vấn chính xác hơn, tôi cần biết thêm:</p>
+                                <div class="space-y-2">
+                                    <button class="w-full text-left p-2 bg-white border rounded text-sm hover:bg-blue-50">Bạn muốn ly hôn đơn phương hay thuận tình?</button>
+                                    <button class="w-full text-left p-2 bg-white border rounded text-sm hover:bg-blue-50">Về tài sản chung và nợ chung?</button>
+                                    <button class="w-full text-left p-2 bg-white border rounded text-sm hover:bg-blue-50">Về quyền nuôi con và cấp dưỡng?</button>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">10:33</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Can't Answer Warning -->
+                    <div class="flex justify-center">
+                        <div class="bg-yellow-100 border border-yellow-300 px-4 py-2 rounded-lg max-w-md">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-exclamation-triangle text-yellow-600"></i>
+                                <div>
+                                    <p class="text-sm font-medium text-yellow-800">AI cần hỗ trợ từ con người</p>
+                                    <p class="text-xs text-yellow-700">Trường hợp phức tạp, cần luật sư tư vấn chuyên sâu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Input -->
+                <div class="border-t bg-white p-4 rounded-b-lg">
+                    <div class="flex gap-3">
+                        <div class="flex-1">
+                            <textarea id="messageInput" class="w-full p-3 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none resize-none" rows="2" placeholder="Nhập tin nhắn hỗ trợ..."></textarea>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button onclick="sendMessage()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                            <button onclick="completeChat()" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 text-sm">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="flex gap-2">
+                            <button class="text-gray-400 hover:text-blue-500 text-sm">
+                                <i class="fas fa-paperclip mr-1"></i> Đính kèm
+                            </button>
+                            <button class="text-gray-400 hover:text-blue-500 text-sm">
+                                <i class="fas fa-link mr-1"></i> Gửi link
+                            </button>
+                        </div>
+                        <span class="text-xs text-gray-500">Nhấn Enter để gửi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Chat Management Functions
+function loadChat(chatId) {
+    showNotification(`Đang tải chat #${chatId}`, 'info');
+}
+
+function startNewChat() {
+    showNotification('Bắt đầu cuộc hội thoại mới', 'success');
+}
+
+function interveneChat() {
+    showNotification('Chế độ can thiệp đã bật', 'info');
+}
+
+function endChat() {
+    showConfirmDialog('Kết thúc cuộc hội thoại này?', () => {
+        showNotification('Đã kết thúc cuộc hội thoại', 'success');
+    });
+}
+
+function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    if (!message) return;
+    
+    // Add message to chat
+    const chatContainer = document.getElementById('chatMessages');
+    const messageEl = document.createElement('div');
+    messageEl.className = 'flex justify-end';
+    messageEl.innerHTML = `
+        <div class="bg-green-500 text-white px-4 py-2 rounded-lg max-w-md">
+            <p class="text-sm">${message}</p>
+            <p class="text-xs opacity-75 mt-1">${new Date().toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit'})}</p>
+        </div>
+    `;
+    chatContainer.appendChild(messageEl);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    
+    input.value = '';
+    showNotification('Đã gửi tin nhắn', 'success');
+}
+
+function completeChat() {
+    showConfirmDialog('Đánh dấu cuộc hội thoại này là hoàn thành?', () => {
+        showNotification('Đã hoàn thành cuộc hội thoại', 'success');
+    });
+}
+
+// Enter to send
+document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('messageInput');
+    if (input) {
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    }
+});
+</script>

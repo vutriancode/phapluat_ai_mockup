@@ -1,0 +1,449 @@
+<!-- Templates Management Content -->
+<div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h2 class="text-3xl font-bold text-gray-800">📄 Quản lý Templates Word</h2>
+            <p class="text-gray-500 text-sm mt-1">Tải lên và quản lý các template văn bản pháp luật</p>
+        </div>
+        <button onclick="openCreateServiceModal()" class="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 shadow-lg transition">
+            <i class="fas fa-plus mr-2"></i> Tạo Dịch Vụ Mới
+        </button>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="font-bold mb-4 flex items-center gap-2">
+            <i class="fas fa-list text-blue-500"></i> Danh sách Templates theo Loại Dịch Vụ
+        </h3>
+
+        <!-- Tree Structure -->
+        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+            <!-- Dân sự -->
+            <div class="service-node border-b border-gray-200">
+                <div class="service-header flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 cursor-pointer" onclick="toggleService('dansu')">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-chevron-right text-gray-400 transition-transform duration-200 service-arrow" id="arrow-dansu"></i>
+                        <i class="fas fa-gavel text-blue-500"></i>
+                        <span class="font-semibold text-lg text-gray-700">Dân sự</span>
+                        <span class="text-sm text-gray-500 bg-gray-200 px-2 py-1 rounded">(5 templates)</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-blue-500 hover:text-blue-700 p-1" title="Thêm template">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="text-gray-500 hover:text-gray-700 p-1" title="Chỉnh sửa dịch vụ">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="service-content hidden" id="content-dansu">
+                    <div class="border-t border-gray-200 p-3 space-y-2">
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-blue-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn khiếu nại mẫu</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 28/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn khiếu nại mẫu', 'dansu')" class="text-blue-500 hover:text-blue-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-blue-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn ly hôn</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 25/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn ly hôn', 'dansu')" class="text-blue-500 hover:text-blue-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-blue-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn tranh chấp hợp đồng</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 22/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn tranh chấp hợp đồng', 'dansu')" class="text-blue-500 hover:text-blue-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-blue-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn đòi nợ</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 20/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn đòi nợ', 'dansu')" class="text-blue-500 hover:text-blue-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-blue-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn thừa kế tài sản</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 18/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn thừa kế tài sản', 'dansu')" class="text-blue-500 hover:text-blue-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hình sự -->
+            <div class="service-node border-b border-gray-200">
+                <div class="service-header flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 cursor-pointer" onclick="toggleService('hinhsu')">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-chevron-right text-gray-400 transition-transform duration-200 service-arrow" id="arrow-hinhsu"></i>
+                        <i class="fas fa-balance-scale text-red-500"></i>
+                        <span class="font-semibold text-lg text-gray-700">Hình sự</span>
+                        <span class="text-sm text-gray-500 bg-gray-200 px-2 py-1 rounded">(4 templates)</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-red-500 hover:text-red-700 p-1" title="Thêm template">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="text-gray-500 hover:text-gray-700 p-1" title="Chỉnh sửa dịch vụ">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="service-content hidden" id="content-hinhsu">
+                    <div class="border-t border-gray-200 p-3 space-y-2">
+                        <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200 hover:bg-red-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-red-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn tố cáo</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 20/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn tố cáo', 'hinhsu')" class="text-red-500 hover:text-red-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200 hover:bg-red-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-red-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn khởi kiện hình sự</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 18/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn khởi kiện hình sự', 'hinhsu')" class="text-red-500 hover:text-red-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200 hover:bg-red-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-red-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn kháng cáo bản án</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 15/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn kháng cáo bản án', 'hinhsu')" class="text-red-500 hover:text-red-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200 hover:bg-red-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-red-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn yêu cầu bồi thường thiệt hại</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 12/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn yêu cầu bồi thường thiệt hại', 'hinhsu')" class="text-red-500 hover:text-red-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hành chính -->
+            <div class="service-node">
+                <div class="service-header flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 cursor-pointer" onclick="toggleService('hanhchinh')">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-chevron-right text-gray-400 transition-transform duration-200 service-arrow" id="arrow-hanhchinh"></i>
+                        <i class="fas fa-building text-green-500"></i>
+                        <span class="font-semibold text-lg text-gray-700">Hành chính</span>
+                        <span class="text-sm text-gray-500 bg-gray-200 px-2 py-1 rounded">(5 templates)</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="text-green-500 hover:text-green-700 p-1" title="Thêm template">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="text-gray-500 hover:text-gray-700 p-1" title="Chỉnh sửa dịch vụ">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="service-content hidden" id="content-hanhchinh">
+                    <div class="border-t border-gray-200 p-3 space-y-2">
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200 hover:bg-green-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-green-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn khiếu kiện hành chính</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 15/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn khiếu kiện hành chính', 'hanhchinh')" class="text-green-500 hover:text-green-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200 hover:bg-green-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-green-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn yêu cầu công nhận quyết định hành chính</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 12/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn yêu cầu công nhận quyết định hành chính', 'hanhchinh')" class="text-green-500 hover:text-green-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200 hover:bg-green-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-green-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn khiếu nại quyết định hành chính</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 10/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn khiếu nại quyết định hành chính', 'hanhchinh')" class="text-green-500 hover:text-green-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200 hover:bg-green-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-green-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn khởi kiện quyết định hành chính</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 08/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn khởi kiện quyết định hành chính', 'hanhchinh')" class="text-green-500 hover:text-green-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200 hover:bg-green-100 transition">
+                            <div class="flex items-center gap-3 flex-1">
+                                <i class="fas fa-file-word text-green-500"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Đơn yêu cầu hủy quyết định hành chính</p>
+                                    <p class="text-sm text-gray-500">Cập nhật: 05/01/2026</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="editTemplate('Đơn yêu cầu hủy quyết định hành chính', 'hanhchinh')" class="text-green-500 hover:text-green-700 p-1" title="Chỉnh sửa">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="text-green-500 hover:text-green-700 p-1" title="Tải xuống">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="text-red-500 hover:text-red-700 p-1" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Service Modal -->
+<div id="createServiceModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <!-- Modal Header -->
+            <div class="bg-blue-600 text-white px-6 py-4 rounded-t-xl">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold">Tạo Dịch Vụ Mới</h2>
+                    <button onclick="closeCreateServiceModal()" class="text-white hover:text-gray-200">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Tên Dịch Vụ *</label>
+                    <input type="text" id="serviceName" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Ví dụ: Dân sự, Hình sự...">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Icon Dịch Vụ *</label>
+                    <div class="grid grid-cols-6 gap-3">
+                        <button type="button" class="icon-option p-3 border-2 rounded-lg hover:bg-blue-50" data-icon="fas fa-gavel">
+                            <i class="fas fa-gavel text-2xl text-blue-500"></i>
+                        </button>
+                        <button type="button" class="icon-option p-3 border-2 rounded-lg hover:bg-red-50" data-icon="fas fa-balance-scale">
+                            <i class="fas fa-balance-scale text-2xl text-red-500"></i>
+                        </button>
+                        <button type="button" class="icon-option p-3 border-2 rounded-lg hover:bg-green-50" data-icon="fas fa-building">
+                            <i class="fas fa-building text-2xl text-green-500"></i>
+                        </button>
+                        <button type="button" class="icon-option p-3 border-2 rounded-lg hover:bg-purple-50" data-icon="fas fa-home">
+                            <i class="fas fa-home text-2xl text-purple-500"></i>
+                        </button>
+                        <button type="button" class="icon-option p-3 border-2 rounded-lg hover:bg-orange-50" data-icon="fas fa-briefcase">
+                            <i class="fas fa-briefcase text-2xl text-orange-500"></i>
+                        </button>
+                        <button type="button" class="icon-option p-3 border-2 rounded-lg hover:bg-teal-50" data-icon="fas fa-file-contract">
+                            <i class="fas fa-file-contract text-2xl text-teal-500"></i>
+                        </button>
+                    </div>
+                    <input type="hidden" id="selectedIcon">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Upload Templates</label>
+                    <div class="border-2 border-dashed rounded-lg p-4 text-center">
+                        <i class="fas fa-cloud-upload-alt text-gray-400 text-3xl mb-2"></i>
+                        <p class="text-gray-600 mb-2">Kéo thả hoặc click để chọn</p>
+                        <input type="file" id="templateFiles" multiple accept=".doc,.docx" class="hidden">
+                        <button type="button" onclick="document.getElementById('templateFiles').click()" class="bg-blue-500 text-white px-4 py-2 rounded-lg">
+                            Chọn Files
+                        </button>
+                    </div>
+                    <div id="fileList" class="mt-3"></div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Mô tả *</label>
+                    <textarea id="serviceDescription" rows="3" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Mô tả chi tiết về dịch vụ..."></textarea>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-gray-50 px-6 py-4 rounded-b-xl flex justify-end gap-3">
+                <button onclick="closeCreateServiceModal()" class="px-4 py-2 border rounded-lg hover:bg-gray-100">Hủy</button>
+                <button onclick="createService()" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                    <i class="fas fa-save mr-2"></i>Tạo Dịch Vụ
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

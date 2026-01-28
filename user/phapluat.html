@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phapluat AI - Tài liệu đa nguồn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .tab-active { border-bottom: 2px solid #4f46e5; color: #4f46e5; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-slate-100 h-screen flex flex-col overflow-hidden">
+
+    <header class="bg-white border-b p-4 flex justify-between items-center px-6">
+        <div class="flex items-center space-x-4">
+            <span class="bg-indigo-600 text-white p-2 rounded-lg font-bold">PL</span>
+            <h1 class="font-bold text-slate-800">Phapluat AI</h1>
+        </div>
+        <button class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-semibold shadow-lg shadow-indigo-100">
+            <i class="fas fa-box-archive mr-2"></i>Đóng gói & Tải về (.zip)
+        </button>
+    </header>
+
+    <main class="flex flex-1 overflow-hidden">
+        <aside class="w-20 lg:w-64 bg-slate-50 border-r flex flex-col p-4">
+            <div class="hidden lg:block">
+                <h3 class="text-xs font-bold text-slate-400 uppercase mb-4">Hồ sơ đang chạy</h3>
+                <div class="p-3 bg-white border rounded-lg shadow-sm border-l-4 border-indigo-500 mb-3">
+                    <p class="text-xs font-bold truncate">Chủ trương đầu tư X</p>
+                    <p class="text-[10px] text-green-500 font-medium">Tiến độ: 35%</p>
+                </div>
+            </div>
+        </aside>
+
+        <section class="flex-1 flex flex-col bg-white">
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-indigo-50 rounded-full flex items-center justify-center text-indigo-600 border border-indigo-100">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border max-w-xl text-sm leading-relaxed text-slate-700 shadow-sm">
+                        Cảm ơn thông tin dự án của bạn. Để hoàn thiện bước <b>Khởi tạo hồ sơ</b>, bạn vui lòng tải lên bản quét (Scan) <b>Giấy chứng nhận quyền sử dụng đất</b> hoặc thỏa thuận thuê đất hiện có. 
+                        <br><br><i>Hệ thống sẽ dựa vào đó để trích xuất thông tin vào Đề xuất dự án đầu tư.</i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t">
+                <div class="max-w-3xl mx-auto flex space-x-2">
+                    <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 p-4 rounded-xl text-slate-500 transition">
+                        <i class="fas fa-paperclip"></i>
+                        <input type="file" class="hidden">
+                    </label>
+                    <input type="text" placeholder="Nhập câu trả lời hoặc kéo file vào đây..." class="flex-1 p-4 rounded-xl border bg-slate-50 focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                    <button class="bg-indigo-600 text-white px-6 rounded-xl hover:bg-indigo-700 transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="w-[400px] bg-white border-l flex flex-col shadow-2xl">
+            <div class="flex border-b">
+                <button id="tab-proc" class="flex-1 py-4 text-xs font-bold tab-active">QUY TRÌNH</button>
+                <button id="tab-doc" class="flex-1 py-4 text-xs font-bold text-slate-400">KHO TÀI LIỆU (5)</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 sidebar-scroll">
+                <div class="mb-8 relative">
+                    <div class="flex items-center mb-4">
+                        <span class="w-6 h-6 bg-indigo-600 text-white rounded-full flex items-center justify-center text-[10px] mr-2">1</span>
+                        <h3 class="text-sm font-bold text-slate-800 uppercase">Khởi tạo hồ sơ</h3>
+                    </div>
+                    
+                    <div class="ml-3 border-l-2 border-indigo-100 pl-6 space-y-4">
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1 w-[12px] h-[12px] rounded-full bg-green-500 border-2 border-white shadow-sm"></div>
+                            <div class="flex flex-col bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                <span class="text-[11px] font-bold text-indigo-600 mb-1 italic">Hệ thống sinh:</span>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-slate-700">Văn bản đề nghị đầu tư.docx</span>
+                                    <i class="fas fa-eye text-slate-400 hover:text-indigo-500 cursor-pointer"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1 w-[12px] h-[12px] rounded-full bg-yellow-400 border-2 border-white shadow-sm animate-pulse"></div>
+                            <div class="flex flex-col bg-white p-3 rounded-lg border-2 border-dashed border-indigo-200">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[11px] font-bold text-orange-600 italic">Người dùng cung cấp:</span>
+                                    <span class="text-[9px] bg-orange-100 text-orange-600 px-1 rounded">BẮT BUỘC</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-slate-400">Giấy CN Quyền sử dụng đất...</span>
+                                    <button class="text-[10px] bg-indigo-600 text-white px-2 py-1 rounded">TẢI LÊN</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative opacity-60">
+                            <div class="absolute -left-[31px] top-1 w-[12px] h-[12px] rounded-full bg-slate-300 border-2 border-white"></div>
+                            <div class="flex items-center text-xs text-slate-500 py-1">
+                                <i class="far fa-file-alt mr-2"></i> Đề xuất dự án đầu tư
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center opacity-40">
+                    <span class="w-6 h-6 bg-slate-300 text-white rounded-full flex items-center justify-center text-[10px] mr-2">2</span>
+                    <h3 class="text-sm font-bold text-slate-500 uppercase font-medium">Bổ sung hồ sơ</h3>
+                </div>
+            </div>
+
+            <div class="p-4 bg-slate-900 text-white">
+                <div class="flex justify-between text-[10px] mb-2 uppercase tracking-widest text-slate-400 font-bold">
+                    <span>Trạng thái tệp tin</span>
+                    <span>5 Tệp</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                    <div class="flex items-center text-green-400">
+                        <i class="fas fa-check-circle mr-1"></i> 2 Đã ký số
+                    </div>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fas fa-clock mr-1"></i> 3 Chờ tải lên
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+</body>
+</html>
